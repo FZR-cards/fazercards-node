@@ -1,0 +1,66 @@
+{
+  "name": "fazercards",
+  "version": "0.1.0",
+  "description": "Official Node.js / TypeScript SDK for the FazerCards reseller API — gift cards, game top-ups, subscriptions through one REST API.",
+  "keywords": [
+    "fazercards",
+    "reseller",
+    "gift-cards",
+    "gift-card-api",
+    "game-topup",
+    "pubg-uc",
+    "free-fire",
+    "roblox",
+    "steam-wallet",
+    "wholesale",
+    "b2b",
+    "telegram-bot",
+    "discord-bot",
+    "usdt",
+    "crypto-payments",
+    "binance-pay",
+    "webhooks",
+    "rest-api",
+    "typescript"
+  ],
+  "homepage": "https://reseller.fazercards.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FZR-cards/fazercards-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FZR-cards/fazercards-node/issues"
+  },
+  "license": "MIT",
+  "author": "FazerCards <support@fazercards.com> (https://reseller.fazercards.com)",
+  "type": "module",
+  "main": "./dist-cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist-cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "dist-cjs",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.cjs.json && node ./scripts/fixup-cjs.mjs",
+    "test": "node --test dist/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.4.0"
+  }
+}

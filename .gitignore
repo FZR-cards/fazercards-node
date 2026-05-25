@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-cjs/
+*.log
+.DS_Store
+.env
+.env.local
+.idea/
+.vscode/
+coverage/
+*.tsbuildinfo
