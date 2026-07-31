@@ -49,10 +49,40 @@ export class FazerCardsRateLimitError extends FazerCardsError {
   }
 }
 
+export class FazerCardsBadRequestError extends FazerCardsError {
+  constructor(message: string, init: ConstructorParameters<typeof FazerCardsError>[1] = {}) {
+    super(message, init);
+    this.name = "FazerCardsBadRequestError";
+  }
+}
+
+/** HTTP 409 — most often an `Idempotency-Key` reused for a different product type. */
+export class FazerCardsConflictError extends FazerCardsError {
+  constructor(message: string, init: ConstructorParameters<typeof FazerCardsError>[1] = {}) {
+    super(message, init);
+    this.name = "FazerCardsConflictError";
+  }
+}
+
 export class FazerCardsServerError extends FazerCardsError {
   constructor(message: string, init: ConstructorParameters<typeof FazerCardsError>[1] = {}) {
     super(message, init);
     this.name = "FazerCardsServerError";
+  }
+}
+
+/**
+ * `orders.wait()` gave up before the order reached a terminal status.
+ * The order is still live — keep polling or wait for the webhook.
+ */
+export class FazerCardsTimeoutError extends FazerCardsError {
+  public readonly lastStatus?: string;
+  public readonly order?: unknown;
+  constructor(message: string, init: { lastStatus?: string; order?: unknown } = {}) {
+    super(message);
+    this.name = "FazerCardsTimeoutError";
+    this.lastStatus = init.lastStatus;
+    this.order = init.order;
   }
 }
 
@@ -68,6 +98,8 @@ export function fromHttp(
 
   if (status === 401 || status === 403) return new FazerCardsAuthError(message, init);
   if (status === 404) return new FazerCardsNotFoundError(message, init);
+  if (status === 400) return new FazerCardsBadRequestError(message, init);
+  if (status === 409) return new FazerCardsConflictError(message, init);
   if (status === 429) {
     const retry = parseRetryAfter(retryAfterHeader);
     return new FazerCardsRateLimitError(message, retry, init);
